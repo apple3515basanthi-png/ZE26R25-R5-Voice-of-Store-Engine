@@ -1,0 +1,555 @@
+{
+  "snapshot_kind": "validated_public_metrics_reference",
+  "snapshot_version": "1.1",
+  "provenance": {
+    "description": "Public metrics assembled from the saved temporal OOF validation, earlier in-sample experiment record, and direct official evaluate.py run on the current causal submission.",
+    "freshly_computed_by_dashboard": false,
+    "source_artifact_names": [
+      "README.md",
+      "evaluate.py",
+      "reports/briefs/briefs_generation_summary.json",
+      "reports/classification/actionability/actionability_summary.json",
+      "reports/classification/final/final_validation_summary.json",
+      "reports/detection/foundation/causal_detector_predictions.csv",
+      "reports/detection/validation/official_evaluation_summary.json",
+      "reports/evaluation/causal_cli_flags.csv",
+      "reports/evaluation/causal_submission_official_score.json",
+      "reports/evaluation/consolidated_metrics.json",
+      "reports/policy/policy_validation_summary.json",
+      "submission/R5_emerging_flags.csv",
+      "submission/R5_predictions.csv",
+      "submission/detector_cmd.txt"
+    ],
+    "submission_sha256": {
+      "R5_predictions.csv": "cbcb2fdfc200b3c5fc6d3a37abe4e6e4e83939f743c84ff6de29d2e360b77e86",
+      "R5_emerging_flags.csv": "50ce3571540aa91b52965d4afe095c3a3f1bbb6a119daa2ff4910fc58ac8b7a3",
+      "detector_cmd.txt": "32d145bbb821b600e23eb147adc0134327c359b816cc6e53700b01a8f39b02a1"
+    },
+    "note": "Dashboard metrics from this file are saved references. They are not recomputed by the dashboard.",
+    "focused_regression_test_result": "26 passed; dashboard suite 5 passed again after root .streamlit was moved out of the project root."
+  },
+  "evaluation_scopes": {
+    "temporal_oof": {
+      "definition": "Expanding-window temporal validation: validation weeks 7–13, n=1,686; fold 4 was previously inspected.",
+      "classification_score": 0.905217,
+      "source": "reports/classification/final/final_validation_summary.json"
+    },
+    "full_public_in_sample_experimental": {
+      "definition": "Historical full-public prediction experiment evaluated on the same 3,000 public rows used to fit; not the current submission.",
+      "classification_score": 0.99993,
+      "primary_score": 0.866625,
+      "candidate_evidence_valid": 39,
+      "candidate_evidence_rejected": 0,
+      "source": "reports/detection/validation/official_evaluation_summary.json"
+    },
+    "pre_causal_submission_audit": {
+      "definition": "Previous submitted full-public predictions with current causal flags.",
+      "classification_score": 0.99993,
+      "primary_score": 0.866625,
+      "valid_flags": 32,
+      "rejected_flags": 7,
+      "source": "Step 12.3/12.4 official evaluator audit"
+    },
+    "official_public_causal_submission": {
+      "definition": "Unchanged official evaluator against current causal predictions and flags, public train truth only.",
+      "classification_score": 0.76643,
+      "lead_score": 0.666667,
+      "primary_score": 0.726525,
+      "valid_flags": 39,
+      "rejected_flags": 0,
+      "source": "reports/evaluation/causal_submission_official_score.json"
+    },
+    "public_incident_detection": {
+      "definition": "One public worked incident; diagnostic example only.",
+      "incident_id": "EX-1",
+      "first_flag": "2026-05-04",
+      "lead_weeks": 2,
+      "lead_score": 0.666667
+    },
+    "hidden_test": {
+      "status": "unknown",
+      "note": "Hidden test labels and three hidden incidents are not available locally."
+    }
+  },
+  "metric_definitions": {
+    "classification_score": "0.5 × issue-type macro-F1 + 0.25 × severity weighted-F1 + 0.25 × actionable positive-class F1.",
+    "primary_score": "0.6 × classification score + 0.4 × lead score.",
+    "lead_score": "Mean incident score where each score is (clipped lead weeks + 2)/6, multiplied by min(1, 3 / average flags per scored week).",
+    "evidence_validity": "At least two distinct evidence IDs must pass existence, store/locality, week, and issue-category checks."
+  },
+  "dashboard_metrics": {
+    "step": "10",
+    "generated_from_existing_reports_only": true,
+    "dataset_coverage": {
+      "total_feedback_records": 39769,
+      "unique_feedback_ids": 39769,
+      "missing_predictions": 0,
+      "stores": 60,
+      "regions": 5,
+      "region_names": [
+        "Central",
+        "East",
+        "North",
+        "South",
+        "West"
+      ],
+      "calendar_weeks": 26,
+      "taxonomy_categories": 33,
+      "public_labeled_records": 3000,
+      "temporal_oof_records": 1686,
+      "resolved_store_records": 32420,
+      "exact_locality_inferred_records": 3650,
+      "unresolved_store_records": 7349
+    },
+    "classification_temporal_oof": {
+      "scope": "Expanding-window temporal OOF validation (weeks 7-13, n=1,686; fold 4 previously inspected)",
+      "records": 1686,
+      "issue_macro_f1": 0.891795,
+      "severity_weighted_f1": 0.914957,
+      "actionable_f1": 0.922321,
+      "actionable_precision": 0.91334,
+      "high_critical_actionable_precision": 0.914397,
+      "high_critical_severity_recall": 0.862069,
+      "critical_severity_recall": 0.428571,
+      "critical_severity_precision": 1.0,
+      "critical_support": 21,
+      "combined_classification_score": 0.905217,
+      "baseline_severity_weighted_f1_before_margin": 0.913193
+    },
+    "emerging_detection_and_official_evaluation": {
+      "detector_command": "python FULL_CODE/detect.py --feedback {feedback} --as-of {asof} --out {out}",
+      "total_submitted_flags": 78,
+      "weeks_covered": 26,
+      "max_flags_per_week": 3,
+      "scored_half_weeks": "2026-03-30..2026-06-22",
+      "scored_half_flags": 39,
+      "avg_flags_per_week": 3.0,
+      "flood_factor": 1.0,
+      "public_incident_id": "EX-1",
+      "public_incident_first_matching_flag": "2026-05-04",
+      "public_incident_lead_weeks": 2,
+      "public_lead_score": 0.666667,
+      "evidence_validity_vs_R5_predictions": {
+        "valid_flags": 39,
+        "rejected_flags": 0,
+        "note": "Current causal predictions are the submission predictions; all scored flags pass evidence checks."
+      },
+      "evidence_validity_vs_causal_predictions": {
+        "valid_flags": 39,
+        "rejected_flags": 0
+      },
+      "official_evaluator_vs_R5_predictions": {
+        "classification_score": 0.76643,
+        "primary_score": 0.726525,
+        "scope": "Current causal submission evaluated on public training labels."
+      },
+      "official_evaluator_vs_causal_predictions": {
+        "n_scored": 3000,
+        "n_missing_predictions": 0,
+        "missing_examples": [],
+        "issue_type_macro_f1": 0.75098,
+        "severity_weighted_f1": 0.721373,
+        "actionable_f1": 0.842386,
+        "classification_score": 0.76643,
+        "precision_statement": {
+          "escalated_records": 1980,
+          "escalated_truly_actionable": 0.799,
+          "escalated_high_or_critical": 405,
+          "escalated_high_or_critical_truly_actionable": 0.8765,
+          "recall_of_true_high_or_critical": 0.6863
+        },
+        "scored_weeks": "2026-03-30..2026-06-22",
+        "n_flags_total": 78,
+        "n_flags": 39,
+        "n_flags_valid": 39,
+        "n_flags_rejected": 0,
+        "rejection_reasons": {
+          "too_few_ids": 0,
+          "unknown_id": 0,
+          "other_store": 0,
+          "other_week": 0,
+          "other_issue_type_in_your_predictions": 0
+        },
+        "flags_unknown_store": 0,
+        "avg_flags_per_week": 3.0,
+        "flood_factor": 1.0,
+        "lead_score_raw": 0.666667,
+        "lead_score": 0.666667,
+        "flag_precision": 0.0769,
+        "incidents": [
+          {
+            "incident_id": "EX-1",
+            "issue_type_id": "IT17",
+            "onset_week_start": "2026-04-27",
+            "naive_detect_week_start": "2026-05-18",
+            "your_first_matching_flag": "2026-05-04",
+            "lead_weeks": 2,
+            "incident_score": 0.666667
+          }
+        ],
+        "primary_score": 0.726525,
+        "formula": "primary = 0.6*classification + 0.4*lead_score; classification = 0.5*macroF1(issue_type) + 0.25*weightedF1(severity) + 0.25*F1(actionable); lead_score = mean_i((clip(naive_i - team_i, -2, 4) + 2) / 6) * min(1, 3 / flags_per_week); flags_per_week = flags inside the scored 13-week half / 13"
+      },
+      "cross_scope_reference_oof_plus_lead": {
+        "final_score": 0.809797,
+        "baseline_score": 0.481238,
+        "improvement": {
+          "absolute_delta": 0.328559,
+          "relative_pct": 68.27
+        },
+        "warning": "Composite reference combining temporal OOF classification (weeks 7-13, n=1,686) with public incident EX-1 lead score (weeks 1-13); NOT an independent hidden-test score."
+      },
+      "fresh_checkout_reproducibility": {
+        "isolated_without_models_reports_baseline_submission": true,
+        "all_cases_exact_match": true,
+        "cases": [
+          {
+            "case": "cold_start_week_2",
+            "as_of_argument": "2026-04-06",
+            "normalized_week_start": "2026-04-06",
+            "flags_emitted": 3,
+            "exact_match_with_submitted_flags": true,
+            "cpu_wall_seconds": 44.99,
+            "within_600s_limit": true
+          },
+          {
+            "case": "expanding_fold_ex1_midweek",
+            "as_of_argument": "2026-05-07",
+            "normalized_week_start": "2026-05-04",
+            "flags_emitted": 3,
+            "exact_match_with_submitted_flags": true,
+            "cpu_wall_seconds": 51.835,
+            "within_600s_limit": true
+          },
+          {
+            "case": "post_training_week_16",
+            "as_of_argument": "2026-07-13",
+            "normalized_week_start": "2026-07-13",
+            "flags_emitted": 3,
+            "exact_match_with_submitted_flags": true,
+            "cpu_wall_seconds": 144.768,
+            "within_600s_limit": true
+          }
+        ]
+      },
+      "prediction_agreement_weeks_14_26": {
+        "records": 20534,
+        "issue_type_exact_match_rate": 1.0,
+        "severity_exact_match_rate": 1.0,
+        "actionable_exact_match_rate": 1.0
+      },
+      "full_public_in_sample_experiment": {
+        "scope": "Historical full-public in-sample experiment: final model predictions were fit using all 3,000 public labelled rows. These are not current submission predictions and are not an unseen-data estimate.",
+        "classification_score": 0.99993,
+        "primary_score": 0.866625,
+        "issue_type_macro_f1": 1.0,
+        "severity_weighted_f1": 1.0,
+        "actionable_f1": 0.999719,
+        "candidate_flags_valid": 39,
+        "candidate_flags_rejected": 0,
+        "source_artifacts": [
+          "reports/detection/validation/official_evaluation_summary.json",
+          "reports/detection/ranking/final_submission_operational_priority_ranking.csv"
+        ],
+        "known_limitations": [
+          "Uses full-public in-sample predictions for weeks 1-13.",
+          "The saved zero-rejection candidate is not exact detector CLI output and uses hindsight for historical evidence selection."
+        ]
+      },
+      "pre_causal_submitted_file_audit": {
+        "scope": "Actual pre-causal submission files before this correction.",
+        "classification_score": 0.99993,
+        "primary_score": 0.866625,
+        "scored_flags": 39,
+        "valid_flags": 32,
+        "rejected_flags": 7,
+        "evidence_issue_category_mismatches": 20,
+        "source_artifact": "pre-correction Step 12.3/12.4 official evaluator audit",
+        "prediction_backup_sha256": "67d51a53f6cc6f23606a0c3d24e54fea67aff09bd692e386b3b91ac50449b706"
+      },
+      "official_public_causal_submission": {
+        "scope": "Official evaluate.py on the current causal R5_predictions.csv and unchanged R5_emerging_flags.csv against 3,000 public labels; not hidden-test performance.",
+        "classification_score": 0.76643,
+        "issue_type_macro_f1": 0.75098,
+        "severity_weighted_f1": 0.721373,
+        "actionable_f1": 0.842386,
+        "lead_score": 0.666667,
+        "primary_score": 0.726525,
+        "valid_flags": 39,
+        "rejected_flags": 0,
+        "scored_flags": 39,
+        "total_flags": 78,
+        "average_flags_per_scored_week": 3.0,
+        "budget_scaling_factor": 1.0,
+        "first_matching_public_incident_flag": "2026-05-04",
+        "public_incident_lead_weeks": 2,
+        "source_artifacts": [
+          "reports/evaluation/causal_submission_official_score.json",
+          "submission/R5_predictions.csv",
+          "submission/R5_emerging_flags.csv",
+          "evaluate.py"
+        ]
+      },
+      "cli_reproducibility": {
+        "all_weeks_exact_match": true,
+        "flags": 78,
+        "wall_seconds": 157.5573856,
+        "limit_seconds": 600,
+        "source_artifact": "reports/evaluation/causal_cli_flags.csv"
+      }
+    },
+    "policy_and_routing": {
+      "taxonomy_categories_covered": 33,
+      "official_owner_functions": [
+        "Digital",
+        "HR",
+        "Merchandising",
+        "None (not actionable)",
+        "Store Ops",
+        "Supply Chain"
+      ],
+      "feedback_operational_tasks_created": 24548,
+      "feedback_suppressed_non_actionable_or_non_issue": 15221,
+      "non_issue_tasks_created": 0,
+      "non_actionable_tasks_created": 0,
+      "policy_floor_overrides_needed_on_predictions": 0,
+      "emerging_alert_tasks_created": 78,
+      "safety_or_policy_priority_alerts": 64
+    },
+    "regional_briefs": {
+      "regions": 5,
+      "weeks": 26,
+      "briefs_generated": 130,
+      "quiet_briefs": 0,
+      "ranking_methodology": "policy_aware_regional_priority_v1",
+      "runtime_seconds": 72.92
+    },
+    "baseline_comparison": [
+      {
+        "metric_id": "oof_classification_score",
+        "metric_name": "Combined Classification Score (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.579841,
+        "final_value": 0.905217,
+        "absolute_delta": 0.325376,
+        "relative_improvement_pct": 56.11,
+        "unit": "score (0-1)",
+        "definition": "0.5*macro_F1(issue) + 0.25*weighted_F1(severity) + 0.25*F1(actionable)",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/final/final_validation_summary.json"
+      },
+      {
+        "metric_id": "oof_issue_macro_f1",
+        "metric_name": "Issue Type Macro-F1 (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.561073,
+        "final_value": 0.891795,
+        "absolute_delta": 0.330723,
+        "relative_improvement_pct": 58.94,
+        "unit": "F1 (0-1)",
+        "definition": "Unweighted mean F1 across all 33 issue categories in temporal OOF",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/final/final_validation_summary.json"
+      },
+      {
+        "metric_id": "oof_severity_weighted_f1",
+        "metric_name": "Severity Weighted-F1 (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.444414,
+        "final_value": 0.914957,
+        "absolute_delta": 0.470542,
+        "relative_improvement_pct": 105.88,
+        "unit": "F1 (0-1)",
+        "definition": "Support-weighted F1 across low/medium/high/critical with critical margin 0.10 and policy floors",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/final/final_validation_summary.json"
+      },
+      {
+        "metric_id": "oof_actionable_f1",
+        "metric_name": "Actionability F1 (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.752804,
+        "final_value": 0.922321,
+        "absolute_delta": 0.169517,
+        "relative_improvement_pct": 22.52,
+        "unit": "F1 (0-1)",
+        "definition": "Binary F1 for actionable=1 with non-actionable category constraint enforced",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/final/final_validation_summary.json"
+      },
+      {
+        "metric_id": "oof_actionable_precision",
+        "metric_name": "Actionable Precision (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.686579,
+        "final_value": 0.91334,
+        "absolute_delta": 0.22676,
+        "relative_improvement_pct": 33.03,
+        "unit": "precision (0-1)",
+        "definition": "Fraction of predicted actionable=1 records that are truly actionable",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/actionability/actionability_summary.json"
+      },
+      {
+        "metric_id": "oof_high_critical_actionable_precision",
+        "metric_name": "High/Critical Actionable Precision (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.73545,
+        "final_value": 0.914397,
+        "absolute_delta": 0.178947,
+        "relative_improvement_pct": 24.33,
+        "unit": "precision (0-1)",
+        "definition": "Fraction of actionable=1 & high/critical predictions that are truly actionable",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/actionability/actionability_summary.json"
+      },
+      {
+        "metric_id": "oof_high_critical_severity_recall",
+        "metric_name": "High/Critical Severity Recall (OOF)",
+        "evaluation_scope": "Temporal OOF (weeks 7-13, n=1,686)",
+        "baseline_value": 0.420063,
+        "final_value": 0.862069,
+        "absolute_delta": 0.442006,
+        "relative_improvement_pct": 105.22,
+        "unit": "recall (0-1)",
+        "definition": "Fraction of true high/critical severity records recalled as high/critical",
+        "baseline_source": "reports/validation/baseline_oof_metrics.json",
+        "final_source": "reports/classification/final/final_validation_summary.json"
+      },
+      {
+        "metric_id": "public_ex1_lead_weeks",
+        "metric_name": "Public Incident Lead Time (EX-1)",
+        "evaluation_scope": "Public Worked Incident EX-1 (weeks 1-13, evaluate.py)",
+        "baseline_value": 0.0,
+        "final_value": 2.0,
+        "absolute_delta": 2.0,
+        "relative_improvement_pct": null,
+        "unit": "weeks",
+        "definition": "naive_detect_week - first_valid_flag_week clipped to [-2, +4]",
+        "baseline_source": "baseline_results/score.json",
+        "final_source": "reports/detection/final/detection_final_summary.json"
+      },
+      {
+        "metric_id": "public_lead_score",
+        "metric_name": "Official Public Lead Score",
+        "evaluation_scope": "Public Worked Incident EX-1 (weeks 1-13, evaluate.py)",
+        "baseline_value": 0.333333,
+        "final_value": 0.666667,
+        "absolute_delta": 0.333334,
+        "relative_improvement_pct": 100.0,
+        "unit": "score (0-1)",
+        "definition": "((lead_weeks + 2)/6) * min(1, 3 / avg_flags_per_week)",
+        "baseline_source": "baseline_results/score.json",
+        "final_source": "reports/detection/final/detection_final_summary.json"
+      },
+      {
+        "metric_id": "public_flag_precision",
+        "metric_name": "Public Incident Flag Precision",
+        "evaluation_scope": "Public Worked Incident EX-1 (weeks 1-13, evaluate.py)",
+        "baseline_value": 0.037,
+        "final_value": 0.0769,
+        "absolute_delta": 0.0399,
+        "relative_improvement_pct": 107.84,
+        "unit": "precision (0-1)",
+        "definition": "Matched incident flags / total flags in scored 13-week half",
+        "baseline_source": "baseline_results/score.json",
+        "final_source": "reports/detection/final/official_evaluation.json"
+      },
+      {
+        "metric_id": "official_public_primary_score_insample",
+        "metric_name": "Historical Full-Public Primary Score (in-sample experiment; not current submission)",
+        "evaluation_scope": "Historical full-public in-sample experiment (weeks 1-13; n=3,000; not current submission)",
+        "baseline_value": 0.480764,
+        "final_value": 0.866625,
+        "absolute_delta": 0.385861,
+        "relative_improvement_pct": 80.26,
+        "unit": "score (0-1)",
+        "definition": "0.6*classification_score(in-sample on 3,000 train rows) + 0.4*lead_score(EX-1); NOT an unseen-data estimate",
+        "baseline_source": "baseline_results/score.json",
+        "final_source": "reports/detection/final/detection_final_summary.json"
+      },
+      {
+        "metric_id": "official_public_primary_score_causal",
+        "metric_name": "Official Public Primary Score (causal submission)",
+        "evaluation_scope": "Official evaluator on causal submission (public truth weeks 1-13; n=3,000)",
+        "baseline_value": 0.480764,
+        "final_value": 0.726525,
+        "absolute_delta": 0.245761,
+        "relative_improvement_pct": 51.12,
+        "unit": "score (0-1)",
+        "definition": "0.6*classification_score(causal cold-start+OOF) + 0.4*lead_score(EX-1)",
+        "baseline_source": "baseline_results/score.json",
+        "final_source": "reports/detection/final/detection_final_summary.json"
+      }
+    ],
+    "limitations_and_disclosures": [
+      {
+        "id": "single_public_incident",
+        "title": "Public lead-time evaluation covers one worked incident (EX-1)",
+        "detail": "Local incident scoring uses only EX-1 (IT17 at ST-D69EG) in weeks 1-13; hidden-test performance on the 3 planted incidents in weeks 14-26 is unobserved."
+      },
+      {
+        "id": "in_sample_vs_oof_separation",
+        "title": "Historical in-sample experiment is separate from current causal submission",
+        "detail": "The prior full-public experiment scored 0.999930 classification and 0.866625 primary by predicting the same 3,000 public records used for fitting. It is a historical experiment, not the current submission. The current causal submission scores 0.766430 classification and 0.726525 primary on public truth. Expanding-window temporal OOF classification is 0.905217 on 1,686 records; fold 4 was previously inspected, so this is an engineering validation estimate, not a pristine holdout or hidden-test score."
+      },
+      {
+        "id": "causal_submission_evidence_compatibility",
+        "title": "Causal evidence compatibility",
+        "detail": "The current causal classification submission and detector CLI use compatible predictions. The official public evaluator validates all 39 scored-half flags and rejects none."
+      },
+      {
+        "id": "weekly_budget_saturation",
+        "title": "Weekly 3-flag budget is 100% saturated",
+        "detail": "All 26/26 weeks hit the 3-flag cap (mean 49.42 evidence-qualified candidates/week, 1207 overflow candidates; median rank-3 minus rank-4 priority margin 0.0122)."
+      },
+      {
+        "id": "critical_severity_recall",
+        "title": "Critical severity recall remains modest (42.9% OOF)",
+        "detail": "On 21 critical OOF records, precision is 100.0% (0 false critical alerts) and recall is 42.9% (9/21), while high/critical combined recall is 86.2%."
+      },
+      {
+        "id": "unresolved_stores",
+        "title": "Unresolved store attribution on missing-store feedback",
+        "detail": "7,349 of 10,999 feedback rows with blank store_id have no unambiguous locality match (3,650 resolved via exact locality), leaving 2,891 store-scoped operational items routed to regional triage rather than a specific store."
+      },
+      {
+        "id": "hidden_test_unknown",
+        "title": "Hidden-test performance is unknown",
+        "detail": "Hidden labels and the three hidden incidents for weeks 14–26 are unavailable; no hidden-test score or generalisation claim is made."
+      },
+      {
+        "id": "retrospective_candidate_not_reproducible",
+        "title": "Retrospective zero-rejection candidate excluded",
+        "detail": "The saved final-submission ranking candidate used full-period predictions to choose early-week evidence and differed from the official detector CLI on 13 of 78 alerts. It is not causal or reproducible and is not the submitted flag file."
+      },
+      {
+        "id": "pre_causal_evidence_rejections",
+        "title": "Previous pre-causal file evidence audit",
+        "detail": "The superseded full-public prediction file paired with causal flags had 7 rejected public-period flags because 20 cited IDs failed issue-category matching. Both files are backed up outside the submission package; the current causal pair has 39 valid and 0 rejected scored-period flags."
+      }
+    ],
+    "unit_tests": {
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest FULL_CODE.tests.test_causal_submission FULL_CODE.tests.test_evaluation_consolidation FULL_CODE.tests.test_detection_foundation FULL_CODE.tests.test_detect_cli FULL_CODE.tests.test_dashboard_full",
+      "tests_passed": 26,
+      "status": "passed; dashboard suite repeated after root theme directory removal"
+    },
+    "sources": {
+      "baseline_official_score": "baseline_results/score.json",
+      "baseline_oof_metrics": "reports/validation/baseline_oof_metrics.json",
+      "validation_summary": "reports/validation/validation_summary.json",
+      "classification_final_validation": "reports/classification/final/final_validation_summary.json",
+      "classification_prediction_summary": "reports/classification/final/prediction_summary.json",
+      "actionability_summary": "reports/classification/actionability/actionability_summary.json",
+      "severity_summary": "reports/classification/severity/severity_summary.json",
+      "detection_foundation_quality": "reports/detection/foundation/data_quality_audit.json",
+      "detection_ranking_audit": "reports/detection/validation/ranking_quality_audit.json",
+      "detection_final_summary": "reports/detection/final/detection_final_summary.json",
+      "detection_compatibility": "reports/detection/final/compatibility_analysis.json",
+      "detection_official_evaluation": "reports/detection/final/official_evaluation.json",
+      "policy_validation_summary": "reports/policy/policy_validation_summary.json",
+      "briefs_generation_summary": "reports/briefs/briefs_generation_summary.json"
+    },
+    "consolidation_runtime_seconds": 0.0232
+  }
+}

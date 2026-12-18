@@ -1,0 +1,3910 @@
+{
+  "components": {
+    "schemas": {
+      "AuthMeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Region"
+          },
+          "authenticated": {
+            "const": true,
+            "default": true,
+            "title": "Authenticated",
+            "type": "boolean"
+          },
+          "csrf_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Csrf Token"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "administrator",
+              "regional_manager"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "name",
+          "email",
+          "role"
+        ],
+        "title": "AuthMeResponse",
+        "type": "object"
+      },
+      "Body_upload_feedback_v1_feedback_upload_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_feedback_v1_feedback_upload_post",
+        "type": "object"
+      },
+      "ConfidenceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "calibrated": {
+            "const": false,
+            "default": false,
+            "title": "Calibrated",
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "decision_margin_gap",
+              "decision_margin_gap_not_probability",
+              "decision_score_not_probability",
+              "lookup_support_count",
+              "uncalibrated_probability"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "title": "ConfidenceResponse",
+        "type": "object"
+      },
+      "DashboardFilters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "default": "All Channels",
+            "title": "Channel",
+            "type": "string"
+          },
+          "region": {
+            "default": "All Regions",
+            "title": "Region",
+            "type": "string"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "All Severities",
+                "type": "string"
+              }
+            ],
+            "default": "All Severities",
+            "title": "Severity"
+          },
+          "source": {
+            "default": "all",
+            "enum": [
+              "historical",
+              "live",
+              "all"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "store_id": {
+            "default": "All Stores",
+            "title": "Store Id",
+            "type": "string"
+          },
+          "week_start": {
+            "default": "All Weeks",
+            "title": "Week Start",
+            "type": "string"
+          }
+        },
+        "title": "DashboardFilters",
+        "type": "object"
+      },
+      "EmergingIssuePage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EmergingIssueResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset",
+          "total"
+        ],
+        "title": "EmergingIssuePage",
+        "type": "object"
+      },
+      "EmergingIssueResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable_count": {
+            "minimum": 0.0,
+            "title": "Actionable Count",
+            "type": "integer"
+          },
+          "as_of_week_start": {
+            "title": "As Of Week Start",
+            "type": "string"
+          },
+          "confidence": {
+            "description": "Heuristic score, not a calibrated probability",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "confidence_type": {
+            "const": "heuristic_not_probability",
+            "default": "heuristic_not_probability",
+            "title": "Confidence Type",
+            "type": "string"
+          },
+          "critical_count": {
+            "minimum": 0.0,
+            "title": "Critical Count",
+            "type": "integer"
+          },
+          "current_complaint_rate": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Current Complaint Rate",
+            "type": "number"
+          },
+          "current_issue_count": {
+            "minimum": 0.0,
+            "title": "Current Issue Count",
+            "type": "integer"
+          },
+          "current_store_feedback_volume": {
+            "minimum": 0.0,
+            "title": "Current Store Feedback Volume",
+            "type": "integer"
+          },
+          "effective_severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Effective Severity",
+            "type": "string"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "evidence_feedback_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Evidence Feedback Ids",
+            "type": "array"
+          },
+          "high_count": {
+            "minimum": 0.0,
+            "title": "High Count",
+            "type": "integer"
+          },
+          "historical_complaint_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Historical Complaint Rate"
+          },
+          "historical_feedback_volume": {
+            "minimum": 0.0,
+            "title": "Historical Feedback Volume",
+            "type": "integer"
+          },
+          "historical_issue_count": {
+            "minimum": 0.0,
+            "title": "Historical Issue Count",
+            "type": "integer"
+          },
+          "historical_support_weeks": {
+            "minimum": 0.0,
+            "title": "Historical Support Weeks",
+            "type": "integer"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Priority Rank",
+            "type": "integer"
+          },
+          "provenance": {
+            "const": "official_causal_emerging_flags",
+            "default": "official_causal_emerging_flags",
+            "title": "Provenance",
+            "type": "string"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "source": {
+            "const": "historical",
+            "default": "historical",
+            "title": "Source",
+            "type": "string"
+          },
+          "store_id": {
+            "title": "Store Id",
+            "type": "string"
+          },
+          "store_name": {
+            "default": "",
+            "title": "Store Name",
+            "type": "string"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of_week_start",
+          "store_id",
+          "issue_type_id",
+          "issue_type",
+          "confidence",
+          "evidence_feedback_ids",
+          "current_issue_count",
+          "current_complaint_rate",
+          "effective_severity",
+          "actionable_count",
+          "region",
+          "current_store_feedback_volume",
+          "historical_issue_count",
+          "historical_feedback_volume",
+          "historical_support_weeks",
+          "high_count",
+          "critical_count",
+          "owner_function",
+          "escalation_level",
+          "priority_rank",
+          "recommended_action",
+          "suggested_response_target",
+          "evidence"
+        ],
+        "title": "EmergingIssueResponse",
+        "type": "object"
+      },
+      "FeedbackCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "text": {
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "FeedbackCreateRequest",
+        "type": "object"
+      },
+      "FeedbackPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset",
+          "total"
+        ],
+        "title": "FeedbackPage",
+        "type": "object"
+      },
+      "FeedbackPredictionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "title": "Actionable",
+            "type": "boolean"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/PredictionConfidence"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "feedback_id": {
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "operational_task_created": {
+            "title": "Operational Task Created",
+            "type": "boolean"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Priority Rank",
+            "type": "integer"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "store_id_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Original"
+          },
+          "store_id_provenance": {
+            "enum": [
+              "provided",
+              "exact_locality_name",
+              "ambiguous_exact_locality",
+              "no_locality_match",
+              "no_store_master"
+            ],
+            "title": "Store Id Provenance",
+            "type": "string"
+          },
+          "store_id_resolved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Resolved"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "issue_type_id",
+          "issue_type",
+          "severity",
+          "actionable",
+          "owner_function",
+          "store_id_provenance",
+          "escalation_level",
+          "priority_rank",
+          "operational_task_created",
+          "recommended_action",
+          "suggested_response_target",
+          "confidence"
+        ],
+        "title": "FeedbackPredictionResponse",
+        "type": "object"
+      },
+      "FeedbackPreviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "title": "Actionable",
+            "type": "boolean"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PredictionConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "feedback_id": {
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "operational_task_created": {
+            "title": "Operational Task Created",
+            "type": "boolean"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "persisted": {
+            "const": false,
+            "default": false,
+            "title": "Persisted",
+            "type": "boolean"
+          },
+          "preview_only": {
+            "const": true,
+            "default": true,
+            "title": "Preview Only",
+            "type": "boolean"
+          },
+          "priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Priority Rank",
+            "type": "integer"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "enum": [
+                  "live_unscored",
+                  "historical_causal"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provenance"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "historical",
+                  "live"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "store_id_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Original"
+          },
+          "store_id_provenance": {
+            "enum": [
+              "provided",
+              "exact_locality_name",
+              "ambiguous_exact_locality",
+              "no_locality_match",
+              "no_store_master"
+            ],
+            "title": "Store Id Provenance",
+            "type": "string"
+          },
+          "store_id_resolved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Resolved"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "issue_type_id",
+          "issue_type",
+          "severity",
+          "actionable",
+          "owner_function",
+          "store_id_provenance",
+          "escalation_level",
+          "priority_rank",
+          "operational_task_created",
+          "recommended_action",
+          "suggested_response_target",
+          "text",
+          "created_at"
+        ],
+        "title": "FeedbackPreviewResponse",
+        "type": "object"
+      },
+      "FeedbackResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "title": "Actionable",
+            "type": "boolean"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PredictionConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "feedback_id": {
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "operational_task_created": {
+            "title": "Operational Task Created",
+            "type": "boolean"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "persisted": {
+            "default": false,
+            "title": "Persisted",
+            "type": "boolean"
+          },
+          "priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Priority Rank",
+            "type": "integer"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "enum": [
+                  "live_unscored",
+                  "historical_causal"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provenance"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "historical",
+                  "live"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "store_id_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Original"
+          },
+          "store_id_provenance": {
+            "enum": [
+              "provided",
+              "exact_locality_name",
+              "ambiguous_exact_locality",
+              "no_locality_match",
+              "no_store_master"
+            ],
+            "title": "Store Id Provenance",
+            "type": "string"
+          },
+          "store_id_resolved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Resolved"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "issue_type_id",
+          "issue_type",
+          "severity",
+          "actionable",
+          "owner_function",
+          "store_id_provenance",
+          "escalation_level",
+          "priority_rank",
+          "operational_task_created",
+          "recommended_action",
+          "suggested_response_target",
+          "text",
+          "created_at"
+        ],
+        "title": "FeedbackResponse",
+        "type": "object"
+      },
+      "FeedbackUploadResult": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "minimum": 0.0,
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "errors": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackPredictionResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "rejected": {
+            "minimum": 0.0,
+            "title": "Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accepted",
+          "rejected"
+        ],
+        "title": "FeedbackUploadResult",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthLiveResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "default": "zenith-rt05-api",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "alive",
+            "default": "alive",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthLiveResponse",
+        "type": "object"
+      },
+      "HealthReadyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "auto_rebuild_enabled": {
+            "const": false,
+            "default": false,
+            "title": "Auto Rebuild Enabled",
+            "type": "boolean"
+          },
+          "model_engine": {
+            "const": "loaded",
+            "default": "loaded",
+            "title": "Model Engine",
+            "type": "string"
+          },
+          "status": {
+            "const": "ready",
+            "default": "ready",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthReadyResponse",
+        "type": "object"
+      },
+      "LoginRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "format": "password",
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string",
+            "writeOnly": true
+          },
+          "username": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "type": "object"
+      },
+      "LoginResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "authenticated": {
+            "const": true,
+            "default": true,
+            "title": "Authenticated",
+            "type": "boolean"
+          },
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "session_expires_at": {
+            "format": "date-time",
+            "title": "Session Expires At",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserResponse"
+          }
+        },
+        "required": [
+          "user",
+          "session_expires_at",
+          "csrf_token"
+        ],
+        "title": "LoginResponse",
+        "type": "object"
+      },
+      "LogoutResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "logged_out": {
+            "const": true,
+            "default": true,
+            "title": "Logged Out",
+            "type": "boolean"
+          }
+        },
+        "title": "LogoutResponse",
+        "type": "object"
+      },
+      "ModelPerformanceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_comparison": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Baseline Comparison",
+            "type": "array"
+          },
+          "freshly_computed": {
+            "title": "Freshly Computed",
+            "type": "boolean"
+          },
+          "full_public_in_sample": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Public In Sample"
+          },
+          "hidden_test": {
+            "const": "unknown",
+            "default": "unknown",
+            "title": "Hidden Test",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "official_public_causal": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Public Causal"
+          },
+          "provenance": {
+            "title": "Provenance",
+            "type": "string"
+          },
+          "public_incident_detection": {
+            "additionalProperties": true,
+            "title": "Public Incident Detection",
+            "type": "object"
+          },
+          "snapshot_matches_current_submission": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Matches Current Submission"
+          },
+          "temporal_oof": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporal Oof"
+          }
+        },
+        "required": [
+          "provenance",
+          "freshly_computed"
+        ],
+        "title": "ModelPerformanceResponse",
+        "type": "object"
+      },
+      "OverviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable_feedback": {
+            "minimum": 0.0,
+            "title": "Actionable Feedback",
+            "type": "integer"
+          },
+          "affected_stores": {
+            "minimum": 0.0,
+            "title": "Affected Stores",
+            "type": "integer"
+          },
+          "alert_summary": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Alert Summary",
+            "type": "array"
+          },
+          "department_distribution": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Department Distribution",
+            "type": "array"
+          },
+          "emerging_alerts": {
+            "minimum": 0.0,
+            "title": "Emerging Alerts",
+            "type": "integer"
+          },
+          "evaluation_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Metrics"
+          },
+          "evaluation_scope": {
+            "title": "Evaluation Scope",
+            "type": "string"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/DashboardFilters"
+          },
+          "high_critical_feedback": {
+            "minimum": 0.0,
+            "title": "High Critical Feedback",
+            "type": "integer"
+          },
+          "historical_feedback_count": {
+            "minimum": 0.0,
+            "title": "Historical Feedback Count",
+            "type": "integer"
+          },
+          "issue_distribution": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Issue Distribution",
+            "type": "array"
+          },
+          "live_feedback_count": {
+            "minimum": 0.0,
+            "title": "Live Feedback Count",
+            "type": "integer"
+          },
+          "non_issue_feedback": {
+            "minimum": 0.0,
+            "title": "Non Issue Feedback",
+            "type": "integer"
+          },
+          "operational_issues": {
+            "minimum": 0.0,
+            "title": "Operational Issues",
+            "type": "integer"
+          },
+          "recent_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/EmergingIssueResponse"
+            },
+            "title": "Recent Alerts",
+            "type": "array"
+          },
+          "regional_comparison": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Regional Comparison",
+            "type": "array"
+          },
+          "resolved_feedback": {
+            "minimum": 0.0,
+            "title": "Resolved Feedback",
+            "type": "integer"
+          },
+          "severity_distribution": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Severity Distribution",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "historical",
+              "live",
+              "all"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "source_provenance": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Source Provenance",
+            "type": "object"
+          },
+          "total_feedback": {
+            "minimum": 0.0,
+            "title": "Total Feedback",
+            "type": "integer"
+          },
+          "unresolved_feedback": {
+            "minimum": 0.0,
+            "title": "Unresolved Feedback",
+            "type": "integer"
+          },
+          "weekly_trends": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Weekly Trends",
+            "type": "array"
+          }
+        },
+        "required": [
+          "filters",
+          "total_feedback",
+          "operational_issues",
+          "actionable_feedback",
+          "high_critical_feedback",
+          "emerging_alerts",
+          "affected_stores",
+          "resolved_feedback",
+          "unresolved_feedback",
+          "non_issue_feedback",
+          "historical_feedback_count",
+          "live_feedback_count",
+          "weekly_trends",
+          "issue_distribution",
+          "regional_comparison",
+          "severity_distribution",
+          "department_distribution",
+          "alert_summary",
+          "recent_alerts",
+          "source",
+          "source_provenance",
+          "evaluation_scope"
+        ],
+        "title": "OverviewResponse",
+        "type": "object"
+      },
+      "OwnerRoutingDashboardResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable_tasks": {
+            "minimum": 0.0,
+            "title": "Actionable Tasks",
+            "type": "integer"
+          },
+          "department_distribution": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Department Distribution",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OwnerRoutingItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "monitor_records": {
+            "minimum": 0.0,
+            "title": "Monitor Records",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "priority_distribution": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Priority Distribution",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "historical",
+              "live",
+              "all"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "source_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Source Counts",
+            "type": "object"
+          },
+          "suppressed_nonissues": {
+            "minimum": 0.0,
+            "title": "Suppressed Nonissues",
+            "type": "integer"
+          },
+          "total_records": {
+            "minimum": 0.0,
+            "title": "Total Records",
+            "type": "integer"
+          },
+          "watch_only_records": {
+            "minimum": 0.0,
+            "title": "Watch Only Records",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_records",
+          "actionable_tasks",
+          "watch_only_records",
+          "monitor_records",
+          "suppressed_nonissues",
+          "department_distribution",
+          "priority_distribution",
+          "items",
+          "source",
+          "source_counts",
+          "limit",
+          "offset"
+        ],
+        "title": "OwnerRoutingDashboardResponse",
+        "type": "object"
+      },
+      "OwnerRoutingItem": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "title": "Actionable",
+            "type": "boolean"
+          },
+          "disposition": {
+            "enum": [
+              "actionable_task",
+              "watch_only",
+              "monitor_only",
+              "suppressed_nonissue"
+            ],
+            "title": "Disposition",
+            "type": "string"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "feedback_id": {
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "operational_task_created": {
+            "title": "Operational Task Created",
+            "type": "boolean"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Priority Rank",
+            "type": "integer"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "historical",
+              "live"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "store_id_resolved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id Resolved"
+          },
+          "store_routing_status": {
+            "title": "Store Routing Status",
+            "type": "string"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "source",
+          "region",
+          "issue_type_id",
+          "issue_type",
+          "severity",
+          "actionable",
+          "disposition",
+          "store_routing_status",
+          "owner_function",
+          "priority_rank",
+          "escalation_level",
+          "operational_task_created",
+          "recommended_action",
+          "suggested_response_target"
+        ],
+        "title": "OwnerRoutingItem",
+        "type": "object"
+      },
+      "PredictionConfidence": {
+        "additionalProperties": false,
+        "properties": {
+          "actionability": {
+            "$ref": "#/components/schemas/ConfidenceResponse"
+          },
+          "issue_type": {
+            "$ref": "#/components/schemas/ConfidenceResponse"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ConfidenceResponse"
+          }
+        },
+        "required": [
+          "issue_type",
+          "severity",
+          "actionability"
+        ],
+        "title": "PredictionConfidence",
+        "type": "object"
+      },
+      "RegionalBriefIssueResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable_count": {
+            "minimum": 0.0,
+            "title": "Actionable Count",
+            "type": "integer"
+          },
+          "actionable_rate": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Actionable Rate",
+            "type": "number"
+          },
+          "affected_store_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Affected Store Ids",
+            "type": "array"
+          },
+          "affected_stores_count": {
+            "minimum": 0.0,
+            "title": "Affected Stores Count",
+            "type": "integer"
+          },
+          "affected_stores_display": {
+            "title": "Affected Stores Display",
+            "type": "string"
+          },
+          "current_raw_count": {
+            "minimum": 0.0,
+            "title": "Current Raw Count",
+            "type": "integer"
+          },
+          "current_unique_count": {
+            "minimum": 0.0,
+            "title": "Current Unique Count",
+            "type": "integer"
+          },
+          "duplicate_collapsed_count": {
+            "minimum": 0.0,
+            "title": "Duplicate Collapsed Count",
+            "type": "integer"
+          },
+          "emerging_alert_count": {
+            "minimum": 0.0,
+            "title": "Emerging Alert Count",
+            "type": "integer"
+          },
+          "emerging_alert_max_confidence": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emerging Alert Max Confidence"
+          },
+          "emerging_alert_stores": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Emerging Alert Stores",
+            "type": "array"
+          },
+          "escalation_level": {
+            "enum": [
+              "no_action",
+              "monitor_only",
+              "watch_only_safety_review",
+              "L1_routine_weekly_action",
+              "L2_priority_queue",
+              "L3_urgent_functional_escalation",
+              "L4_immediate_incident_command"
+            ],
+            "title": "Escalation Level",
+            "type": "string"
+          },
+          "escalation_priority_rank": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Escalation Priority Rank",
+            "type": "integer"
+          },
+          "evidence_feedback_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Feedback Ids",
+            "type": "array"
+          },
+          "is_emerging_alert": {
+            "title": "Is Emerging Alert",
+            "type": "boolean"
+          },
+          "issue_description": {
+            "title": "Issue Description",
+            "type": "string"
+          },
+          "issue_type": {
+            "title": "Issue Type",
+            "type": "string"
+          },
+          "issue_type_id": {
+            "enum": [
+              "IT01",
+              "IT02",
+              "IT03",
+              "IT04",
+              "IT05",
+              "IT06",
+              "IT07",
+              "IT08",
+              "IT09",
+              "IT10",
+              "IT11",
+              "IT12",
+              "IT13",
+              "IT14",
+              "IT15",
+              "IT16",
+              "IT17",
+              "IT18",
+              "IT19",
+              "IT20",
+              "IT21",
+              "IT22",
+              "IT23",
+              "IT24",
+              "IT25",
+              "IT26",
+              "IT27",
+              "IT28",
+              "IT29",
+              "IT30",
+              "NI01",
+              "NI02",
+              "NI03"
+            ],
+            "title": "Issue Type Id",
+            "type": "string"
+          },
+          "max_severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Max Severity",
+            "type": "string"
+          },
+          "max_severity_rank": {
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Max Severity Rank",
+            "type": "integer"
+          },
+          "operational_task_created": {
+            "title": "Operational Task Created",
+            "type": "boolean"
+          },
+          "owner_function": {
+            "enum": [
+              "Store Ops",
+              "HR",
+              "Supply Chain",
+              "Merchandising",
+              "Digital",
+              "None (not actionable)"
+            ],
+            "title": "Owner Function",
+            "type": "string"
+          },
+          "previous_week_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Week Count"
+          },
+          "priority_score": {
+            "title": "Priority Score",
+            "type": "number"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/RegionalBriefQuoteResponse"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "rank": {
+            "minimum": 1.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "severity_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Severity Counts",
+            "type": "object"
+          },
+          "suggested_response_target": {
+            "title": "Suggested Response Target",
+            "type": "string"
+          },
+          "trend_arrow": {
+            "title": "Trend Arrow",
+            "type": "string"
+          },
+          "trend_direction": {
+            "enum": [
+              "baseline",
+              "up",
+              "down",
+              "flat"
+            ],
+            "title": "Trend Direction",
+            "type": "string"
+          },
+          "trend_label": {
+            "title": "Trend Label",
+            "type": "string"
+          },
+          "wow_delta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wow Delta"
+          },
+          "wow_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wow Pct"
+          }
+        },
+        "required": [
+          "issue_type_id",
+          "issue_type",
+          "issue_description",
+          "priority_score",
+          "current_unique_count",
+          "current_raw_count",
+          "duplicate_collapsed_count",
+          "affected_stores_count",
+          "affected_store_ids",
+          "affected_stores_display",
+          "trend_arrow",
+          "trend_direction",
+          "trend_label",
+          "severity_counts",
+          "max_severity",
+          "max_severity_rank",
+          "actionable_count",
+          "actionable_rate",
+          "is_emerging_alert",
+          "emerging_alert_count",
+          "emerging_alert_stores",
+          "owner_function",
+          "escalation_level",
+          "escalation_priority_rank",
+          "operational_task_created",
+          "recommended_action",
+          "suggested_response_target",
+          "quotes",
+          "evidence_feedback_ids",
+          "rank"
+        ],
+        "title": "RegionalBriefIssueResponse",
+        "type": "object"
+      },
+      "RegionalBriefQuoteResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Actionable",
+            "type": "integer"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "feedback_id": {
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "store_id": {
+            "title": "Store Id",
+            "type": "string"
+          },
+          "store_name": {
+            "title": "Store Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feedback_id",
+          "store_id",
+          "store_name",
+          "channel",
+          "severity",
+          "actionable",
+          "quote"
+        ],
+        "title": "RegionalBriefQuoteResponse",
+        "type": "object"
+      },
+      "StoreListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StoreResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "StoreListResponse",
+        "type": "object"
+      },
+      "StoreResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "format": {
+            "title": "Format",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "store_id": {
+            "title": "Store Id",
+            "type": "string"
+          },
+          "store_name": {
+            "title": "Store Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id",
+          "store_name",
+          "city",
+          "state",
+          "region",
+          "format"
+        ],
+        "title": "StoreResponse",
+        "type": "object"
+      },
+      "UserResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Region"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "administrator",
+              "regional_manager"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "name",
+          "email",
+          "role"
+        ],
+        "title": "UserResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WeeklyBriefPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyBriefResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset",
+          "total"
+        ],
+        "title": "WeeklyBriefPage",
+        "type": "object"
+      },
+      "WeeklyBriefResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "brief_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brief Id"
+          },
+          "download_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Url"
+          },
+          "emerging_alerts_detail": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Emerging Alerts Detail",
+            "type": "array"
+          },
+          "is_quiet_week": {
+            "default": false,
+            "title": "Is Quiet Week",
+            "type": "boolean"
+          },
+          "precision_statement": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision Statement"
+          },
+          "preview_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Url"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "stores_in_region": {
+            "minimum": 0.0,
+            "title": "Stores In Region",
+            "type": "integer"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          },
+          "top_issues": {
+            "items": {
+              "$ref": "#/components/schemas/RegionalBriefIssueResponse"
+            },
+            "title": "Top Issues",
+            "type": "array"
+          },
+          "unresolved_store_context": {
+            "additionalProperties": true,
+            "title": "Unresolved Store Context",
+            "type": "object"
+          },
+          "week_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week End"
+          },
+          "week_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Index"
+          },
+          "week_start": {
+            "title": "Week Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "region",
+          "week_start",
+          "stores_in_region"
+        ],
+        "title": "WeeklyBriefResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Offline dashboard API combining immutable historical data with separately stored live feedback.",
+    "title": "ZENITH RT-05 Voice-of-Store API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health/live": {
+      "get": {
+        "description": "Process liveness; does not require model artifacts.",
+        "operationId": "health_live_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthLiveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Live",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "description": "Readiness only when required artifacts and the prediction engine load.",
+        "operationId": "health_ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Model engine or required files unavailable"
+          }
+        },
+        "summary": "Health Ready",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "operationId": "login_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "authentication"
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "operationId": "logout_v1_auth_logout_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Logout",
+        "tags": [
+          "authentication"
+        ]
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "operationId": "auth_me_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Auth Me",
+        "tags": [
+          "authentication"
+        ]
+      }
+    },
+    "/v1/emerging-issues": {
+      "get": {
+        "operationId": "get_emerging_issues_v1_emerging_issues_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "store_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(low|medium|high|critical)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "default": "historical",
+              "pattern": "^(historical|live|all)$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergingIssuePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Emerging Issues",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/feedback": {
+      "get": {
+        "operationId": "list_feedback_v1_feedback_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "store_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(low|medium|high|critical)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "in": "query",
+            "name": "actionable",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actionable"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "default": "live",
+              "pattern": "^(live|historical|all)$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Feedback",
+        "tags": [
+          "feedback"
+        ]
+      },
+      "post": {
+        "description": "Classify and persist a new live record without changing historical files.",
+        "operationId": "create_feedback_v1_feedback_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Feedback",
+        "tags": [
+          "feedback"
+        ]
+      }
+    },
+    "/v1/feedback/preview": {
+      "post": {
+        "description": "Classify one feedback item locally without storage or alert creation.",
+        "operationId": "preview_feedback_v1_feedback_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackPreviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "Loopback requests only"
+          },
+          "422": {
+            "description": "Invalid feedback"
+          },
+          "503": {
+            "description": "Prediction engine unavailable"
+          }
+        },
+        "summary": "Preview Feedback",
+        "tags": [
+          "feedback-preview"
+        ]
+      }
+    },
+    "/v1/feedback/upload": {
+      "post": {
+        "operationId": "upload_feedback_v1_feedback_upload_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_feedback_v1_feedback_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackUploadResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Feedback",
+        "tags": [
+          "feedback"
+        ]
+      }
+    },
+    "/v1/feedback/{feedback_id}": {
+      "get": {
+        "operationId": "get_feedback_v1_feedback__feedback_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "feedback_id",
+            "required": true,
+            "schema": {
+              "title": "Feedback Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Feedback",
+        "tags": [
+          "feedback"
+        ]
+      }
+    },
+    "/v1/model-performance": {
+      "get": {
+        "operationId": "get_model_performance_v1_model_performance_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelPerformanceResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Model Performance",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/overview": {
+      "get": {
+        "operationId": "get_overview_v1_overview_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "store_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(low|medium|high|critical)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "pattern": "^(historical|live|all)$",
+              "title": "Source",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/owner-routing": {
+      "get": {
+        "operationId": "get_owner_routing_v1_owner_routing_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "store_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(low|medium|high|critical)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "in": "query",
+            "name": "actionable",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actionable"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "pattern": "^(historical|live|all)$",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerRoutingDashboardResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Owner Routing",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/stores": {
+      "get": {
+        "description": "Return only the store selection options visible to the current role.",
+        "operationId": "list_stores_v1_stores_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoreListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Stores",
+        "tags": [
+          "stores"
+        ]
+      }
+    },
+    "/v1/weekly-briefs": {
+      "get": {
+        "operationId": "get_weekly_briefs_v1_weekly_briefs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "week_start",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Start"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyBriefPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Weekly Briefs",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/weekly-briefs/{region}/{week_start}/download": {
+      "get": {
+        "operationId": "download_weekly_brief_v1_weekly_briefs__region___week_start__download_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "week_start",
+            "required": true,
+            "schema": {
+              "title": "Week Start",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Weekly Brief",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/weekly-briefs/{region}/{week_start}/preview": {
+      "get": {
+        "operationId": "preview_weekly_brief_v1_weekly_briefs__region___week_start__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "week_start",
+            "required": true,
+            "schema": {
+              "title": "Week Start",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Weekly Brief",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    }
+  }
+}

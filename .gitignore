@@ -1,0 +1,74 @@
+# Organiser datasets and private data
+/data/
+/reports/
+**/data/
+**/reports/
+
+# Model weights and local model/download caches
+/models/
+**/models/
+/app_data/
+**/app_data/
+/model_cache/
+/.cache/
+/huggingface/
+/torch/
+
+# Backups and archives
+/backups/
+**/backups/
+/backup/
+*_backup/
+*.bak
+*.zip
+/reports/classification/final/prediction_diagnostics.csv
+/reports/detection/foundation/
+/reports/detection/statistical/
+/reports/detection/ranking/
+/reports/detection/validation/
+/reports/detection/final/
+/reports/policy/
+/reports/briefs/
+/reports/evaluation/
+
+# Python environments and generated files
+/.venv/
+**/.venv/
+/venv/
+/env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+score.json
+*.tmp
+*.temp
+*.log
+*.sqlite
+*.sqlite3
+*.db
+**/.cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Node dependencies
+/node_modules/
+**/node_modules/
+**/.next/
+**/.pnpm-store/
+**/out/
+**/build/
+**/*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
